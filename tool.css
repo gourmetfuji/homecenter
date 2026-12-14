@@ -1,0 +1,110 @@
+@charset "UTF-8";
+
+.tool-main {
+  width: 100%;
+}
+
+.tool-page {
+  width: 76%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 70px 0 100px;
+  box-sizing: border-box;
+}
+
+.tool-page h1 {
+  margin: 0 0 28px;
+  font-size: 22px;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+}
+
+.tool-lead {
+  margin-bottom: 56px;
+  font-size: 13px;
+  line-height: 2;
+  color: #444;
+}
+
+/* PC: 3列 */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 44px;
+}
+
+.tool-card {
+  min-width: 0;
+}
+
+.tool-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3; /* 写真の比率を揃えたい場合（元比率のままなら削除可） */
+  overflow: hidden;
+  background-color: #f4efe3;
+}
+
+.tool-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.35s ease;
+}
+
+.tool-thumb .img-primary {
+  opacity: 1;
+  z-index: 1;
+}
+
+.tool-thumb .img-secondary {
+  opacity: 0;
+  z-index: 2;
+}
+
+/* マウスオンで2枚目の写真を表示 */
+.tool-thumb:hover .img-secondary {
+  opacity: 1;
+}
+
+/* 商品名のみ表示 */
+.tool-name {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: #222;
+}
+
+/* スマホ: 2列 */
+@media screen and (max-width: 600px) {
+  .tool-page {
+    width: 90%;
+    padding: 36px 0 70px;
+  }
+
+  .tool-page h1 {
+    font-size: 19px;
+    margin-bottom: 20px;
+  }
+
+  .tool-lead {
+    font-size: 12px;
+    margin-bottom: 36px;
+  }
+
+  .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 28px;
+  }
+
+  .tool-name {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+}
