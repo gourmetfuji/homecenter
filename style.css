@@ -89,7 +89,8 @@ main {
 
 /* メインビジュアル*/
 #main-visual {
-  width: 100%;
+  max-width: 1080px;
+  margin: 20px auto 0;
 }
 #main-visual img {
   width: 100%;
@@ -170,7 +171,7 @@ main {
 }
 
 .tool-content,
-.activity-content {
+.hotel-content {
   flex-direction: row-reverse;
 }
 
